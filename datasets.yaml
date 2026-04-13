@@ -1,0 +1,140 @@
+# Dataset Registry
+# Adding a new ENTSO-E dataset = adding a YAML block here, no code changes needed.
+# Each entry specifies: source, API parameters, expected resolution, description, category.
+
+# ---------- ENTSO-E Transparency Platform ----------
+
+DayAheadPrices:
+  source: entsoe
+  document_type: A44
+  process_type: null
+  resolution: PT60M
+  category: prices
+  description: Day-ahead electricity spot prices (EUR/MWh)
+  unit: EUR/MWh
+
+ActualGenerationPerType:
+  source: entsoe
+  document_type: A75
+  process_type: A16
+  resolution: PT15M
+  category: generation
+  description: Actual generation output per production type
+  unit: MW
+
+InstalledGenerationCapacity:
+  source: entsoe
+  document_type: A68
+  process_type: A33
+  resolution: P1Y
+  category: generation
+  description: Installed generation capacity per production type
+  unit: MW
+
+CrossBorderPhysicalFlows:
+  source: entsoe
+  document_type: A11
+  process_type: A16
+  resolution: PT60M
+  category: flows
+  description: Cross-border physical electricity flows between bidding zones
+  unit: MW
+  cross_border: true
+
+ScheduledCommercialExchanges:
+  source: entsoe
+  document_type: A09
+  process_type: A01
+  resolution: PT60M
+  category: flows
+  description: Scheduled commercial day-ahead exchanges between bidding zones
+  unit: MW
+  cross_border: true
+
+ActualTotalLoad:
+  source: entsoe
+  document_type: A65
+  process_type: A16
+  resolution: PT15M
+  category: load
+  description: Actual total electricity load (consumption)
+  unit: MW
+
+ForecastTotalLoad:
+  source: entsoe
+  document_type: A65
+  process_type: A01
+  resolution: PT60M
+  category: load
+  description: Day-ahead total load forecast
+  unit: MW
+
+NTCDayAhead:
+  source: entsoe
+  document_type: A61
+  process_type: A01
+  resolution: PT60M
+  category: flows
+  description: Net transfer capacities — day-ahead values
+  unit: MW
+  cross_border: true
+
+# ---------- Energidataservice.dk ----------
+
+AfrrReservesNordic:
+  source: energidataservice
+  api_dataset: AfrrReservesNordic
+  resolution: PT60M
+  category: balancing
+  description: aFRR reserve demand, procured MW, and prices (Nordic)
+  unit: mixed
+
+AfrrActivatedAutomatic:
+  source: energidataservice
+  api_dataset: AfrrActivatedAutomatic
+  resolution: PT15M
+  category: balancing
+  description: aFRR activated volumes (DK1/DK2)
+  unit: MW
+
+MfrrReservesDK1:
+  source: energidataservice
+  api_dataset: MfrrReservesDK1
+  resolution: PT60M
+  category: balancing
+  description: mFRR reserves for DK1
+  unit: mixed
+  areas: [DK1]
+
+MfrrReservesDK2:
+  source: energidataservice
+  api_dataset: MfrrReservesDK2
+  resolution: PT60M
+  category: balancing
+  description: mFRR reserves for DK2
+  unit: mixed
+  areas: [DK2]
+
+RegulatingBalancePowerdata:
+  source: energidataservice
+  api_dataset: RegulatingBalancePowerdata
+  resolution: PT60M
+  category: balancing
+  description: mFRR activation, imbalance prices, balancing power prices
+  unit: mixed
+
+CountertradeIntradayV2:
+  source: energidataservice
+  api_dataset: CountertradeIntraday_v2
+  resolution: PT60M
+  category: balancing
+  description: Intraday countertrade volumes
+  unit: MW
+
+ElectricityBalanceNonv:
+  source: energidataservice
+  api_dataset: ElectricityBalanceNonv
+  resolution: PT60M
+  category: generation
+  description: Generation breakdown by fuel/source type (DK1/DK2)
+  unit: MW

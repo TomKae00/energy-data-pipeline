@@ -1,0 +1,65 @@
+# Energy Data Pipeline Configuration
+
+# ENTSO-E API key — prefer setting the ENTSOE_API_KEY environment variable.
+# Falls back to this value if the env var is not set.
+entsoe_api_key: ""
+
+# Bidding zones to fetch data for
+areas:
+  - DK1
+  - DK2
+  - DE-LU
+  - SE3
+  - SE4
+  - NO2
+  - NL
+  - PL
+  - FR
+  - BE
+
+# Cross-border flow pairs to fetch (from -> to)
+# Flows are directional; the tool fetches both directions for each pair.
+cross_border_pairs:
+  - [DK1, DE-LU]
+  - [DK1, DK2]
+  - [DK1, SE3]
+  - [DK1, NL]
+  - [DK1, NO2]
+  - [DK2, DE-LU]
+  - [DK2, SE4]
+  - [SE3, SE4]
+  - [SE3, NO2]
+  - [NL, BE]
+  - [NL, DE-LU]
+  - [FR, DE-LU]
+  - [FR, BE]
+  - [PL, DE-LU]
+  - [PL, SE4]
+  - [NO2, NL]
+  - [NO2, DE-LU]
+
+# Default start date for initial historical fetch
+default_start_date: "2020-01-01"
+
+# How many days to look back on update (to catch late-published data)
+update_lookback_days: 35
+
+# Output directories (relative paths resolved from project root)
+directories:
+  raw: data/raw
+  aligned: data/aligned
+  derived: data/derived
+  export: data/csv_export
+  plots: plots
+
+# Export directory — set this to your OneDrive/SharePoint synced folder path
+# for colleague access. Leave empty to use directories.export above.
+export_dir: ""
+
+# Display timezone for CSV exports and plot axes
+display_timezone: "Europe/Copenhagen"
+
+# Logging
+log_file: energy_data.log
+log_max_bytes: 5242880  # 5 MB
+log_backup_count: 3
